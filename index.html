@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Trap 😈</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        width: 350px;
+        min-height: 450px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .header-img {
+        width: 150px;
+        height: 150px;
+        object-fit: contain; /* Changed from cover to fit the cartoon better */
+        margin-bottom: 20px;
+    }
+
+    /* Specifically for the question screen image, which might need to look different than the starting image */
+    #questionImg {
+        display: none; /* Initially hidden */
+        border-radius: 15px;
+    }
+
+    h2 { margin-bottom: 20px; color: #333; font-size: 24px; }
+
+    .btn-group {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        width: 100%;
+        position: relative;
+        min-height: 50px;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    /* Gender Choice */
+    .gender-choice { background: #6c5ce7; color: white; transition: 0.3s; }
+    .gender-choice:hover { transform: scale(1.1); }
+
+    /* Action Buttons */
+    .yes-btn {
+        background: #ff2e63;
+        color: white;
+        display: none;
+        transition: all 0.4s ease-out; 
+    }
+
+    .no-btn {
+        background: #444;
+        color: white;
+        display: none;
+    }
+
+    .result {
+        display: none;
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #ff2e63;
+    }
+
+    .result img {
+        width: 180px;
+        margin-top: 15px;
+        border-radius: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="setup-screen">
+        <img class="header-img" src="https://static.vecteezy.com/system/resources/previews/014/004/379/original/cute-couple-feeling-in-love-being-together-cartoon-character-flat-illustration-isolated-on-white-background-happy-valentin-s-day-free-vector.jpg" alt="Cute Couple">
+        <h2>Who are you? ✨</h2>
+        <div class="btn-group">
+            <button class="btn gender-choice" onclick="startApp('boy')">A Boy 👦</button>
+            <button class="btn gender-choice" onclick="startApp('girl')">A Girl 👧</button>
+        </div>
+    </div>
+
+    <img id="questionImg" class="header-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIwdXp4eGZueXF6M24yam94Ynd4Z3B4Z3B4Z3B4Z3B4Z3B4Z3B4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif" alt="Love">
+    <h2 id="mainQuestion" style="display:none;">Do you love me? 😏💖</h2>
+
+    <div class="btn-group" id="actionGroup">
+        <button class="btn yes-btn" id="yesBtn">Yes ❤️</button>
+        <button class="btn no-btn" id="noBtn" onclick="showNo()">No 😜</button>
+    </div>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    let userType = "";
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const setupScreen = document.getElementById("setup-screen");
+    const mainQuestion = document.getElementById("mainQuestion");
+    const questionImg = document.getElementById("questionImg");
+    const resultDiv = document.getElementById("result");
+
+    function startApp(gender) {
+        userType = gender;
+        setupScreen.style.display = "none"; // Hide the entire setup screen (including the couple image)
+        
+        // Show the game elements
+        mainQuestion.style.display = "block";
+        questionImg.style.display = "inline-block";
+        yesBtn.style.display = "inline-block";
+        noBtn.style.display = "inline-block";
+    }
+
+    // Runaway Logic (Easy version)
+    yesBtn.addEventListener("mouseover", function() {
+        yesBtn.style.position = "absolute";
+        
+        const range = 200; 
+        const randomX = Math.random() * range - (range / 2);
+        const randomY = Math.random() * range - (range / 2);
+
+        let newLeft = yesBtn.offsetLeft + randomX;
+        let newTop = yesBtn.offsetTop + randomY;
+
+        // Ensure it stays within screen boundaries
+        newLeft = Math.max(50, Math.min(newLeft, window.innerWidth - 100));
+        newTop = Math.max(50, Math.min(newTop, window.innerHeight - 50));
+
+        yesBtn.style.left = newLeft + "px";
+        yesBtn.style.top = newTop + "px";
+    });
+
+    yesBtn.addEventListener("click", function() {
+        showSuccess();
+    });
+
+    function showSuccess() {
+        mainQuestion.style.display = "none";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        questionImg.style.display = "none";
+
+        let partner = (userType === 'girl') ? "Girlfriend" : "Boyfriend";
+        
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `
+            YES! I knew it! ❤️<br>
+            Be my ${partner}? 💕<br>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmc0dTM0eGZueXF6M24yam94Ynd4Z3B4Z3B4Z3B4Z3B4Z3B4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/lTQF0ODLLjhza/giphy.gif">
+        `;
+    }
+
+    function showNo() {
+        mainQuestion.style.display = "none";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        questionImg.style.display = "none";
+        
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `
+            April Fool's! 🥳🎉<br>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZidXN4Z3B4Z3B4Z3B4Z3B4Z3B4Z3B4Z3B4Z3B4Z3B4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKVUn7iM8FMEU24/giphy.gif">
+        `;
+    }
+</script>
+
+</body>
+</html>
